@@ -5,6 +5,7 @@ load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
 load(
     "//build/kernel/kleaf:kernel.bzl",
+    "dtb_image",
     "kernel_abi",
     "kernel_module_group",
     "kernel_modules_install",
@@ -92,10 +93,21 @@ pkg_install(
     destdir = "out/xiaomi_sm8350/dist",
 )
 
+dtb_image(
+    name = "dtb_img",
+    srcs = [
+        "//vendor/xiaomi/sm8350-devicetrees:yupik_dtb",
+    ],
+    out = "dtb.img",
+)
+
 pkg_files(
     name = "sm8350_dist_files",
     srcs = [
         "//vendor/xiaomi/sm8350-kernel:sm8350",
+        ":dtb_img",
+        "//vendor/xiaomi/sm8350-devicetrees:lisa_overlay_dtbo",
+        "//vendor/xiaomi/sm8350-devicetrees:redwood_overlay_dtbo",
         ":modules_install",
         ":sm8350_uapi_headers_dist_files",
     ],
