@@ -5,6 +5,7 @@ load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
 load(
     "//build/kernel/kleaf:kernel.bzl",
+    "ddk_uapi_headers",
     "dtb_image",
     "kernel_abi",
     "kernel_module_group",
@@ -67,16 +68,33 @@ kernel_modules_install(
     ],
 )
 
+ddk_uapi_headers(
+    name = "sm8350_ddk_uapi_headers",
+    srcs = [
+        "//vendor/xiaomi/sm8350-modules/audio-kernel:audio_uapi_headers",
+        "//vendor/xiaomi/sm8350-modules/camera-kernel:camera_uapi_headers",
+        "//vendor/xiaomi/sm8350-modules/dataipa:ipa_uapi_headers",
+        "//vendor/xiaomi/sm8350-modules/display-drivers:uapi_headers",
+    ],
+    out = "ddk-uapi-headers.tar.gz",
+    kernel_build = "//vendor/xiaomi/sm8350-kernel:sm8350",
+)
+
 hermetic_genrule(
     name = "sm8350_merged_kernel_uapi_headers",
     srcs = [
         "//vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers",
+        ":sm8350_ddk_uapi_headers",
     ],
     outs = [
         "kernel-uapi-headers.tar.gz",
     ],
     cmd = """
-        cp $(location //vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers) $(@D)/kernel-uapi-headers.tar.gz
+        mkdir -p merged_uapi
+        tar -xzf $(location //vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers) -C merged_uapi
+        tar -xzf $(location :sm8350_ddk_uapi_headers) -C merged_uapi
+        tar -czf $(location kernel-uapi-headers.tar.gz) -C merged_uapi .
+        rm -rf merged_uapi
     """,
 )
 
