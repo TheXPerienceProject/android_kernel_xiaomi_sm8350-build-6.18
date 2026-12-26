@@ -37,6 +37,7 @@ kernel_module_group(
         "//vendor/xiaomi/sm8350-modules/mm-drivers/msm_ext_display:lahaina_perf_msm_ext_display",
         "//vendor/xiaomi/sm8350-modules/mm-drivers/sync_fence:lahaina_perf_sync_fence",
         "//vendor/xiaomi/sm8350-modules/nfc-driver:nxp_nci",
+        "//vendor/xiaomi/sm8350-modules/redwood:redwood_modules",
         "//vendor/xiaomi/sm8350-modules/securemsm-kernel:lahaina_perf_hdcp_qseecom_dlkm",
         "//vendor/xiaomi/sm8350-modules/securemsm-kernel:lahaina_perf_qce50_dlkm",
         "//vendor/xiaomi/sm8350-modules/securemsm-kernel:lahaina_perf_qcedev-mod_dlkm",
