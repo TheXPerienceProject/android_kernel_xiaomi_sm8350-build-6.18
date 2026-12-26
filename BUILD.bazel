@@ -26,9 +26,7 @@ kernel_module_group(
         "//vendor/xiaomi/sm8350-modules/dataipa:lahaina_perf_ipanetm",
         "//vendor/xiaomi/sm8350-modules/datarmnet-ext/mem:lahaina_perf_rmnet_mem",
         "//vendor/xiaomi/sm8350-modules/datarmnet-ext/offload:lahaina_perf_offload",
-        "//vendor/xiaomi/sm8350-modules/datarmnet-ext/perf:lahaina_perf_perf",
         "//vendor/xiaomi/sm8350-modules/datarmnet-ext/perf_tether:lahaina_perf_perf_tether",
-        "//vendor/xiaomi/sm8350-modules/datarmnet-ext/shs:lahaina_perf_shs",
         "//vendor/xiaomi/sm8350-modules/datarmnet-ext/wlan:lahaina_perf_wlan",
         "//vendor/xiaomi/sm8350-modules/datarmnet:lahaina_perf_rmnet_core",
         "//vendor/xiaomi/sm8350-modules/datarmnet:lahaina_perf_rmnet_ctl",
@@ -36,7 +34,6 @@ kernel_module_group(
         "//vendor/xiaomi/sm8350-modules/graphics-kernel:lahaina_perf_msm_kgsl",
         "//vendor/xiaomi/sm8350-modules/lisa:lisa_modules",
         "//vendor/xiaomi/sm8350-modules/mm-drivers/hfi_core:lahaina_perf_msm_hfi_core",
-        "//vendor/xiaomi/sm8350-modules/mm-drivers/hw_fence:lahaina_perf_msm_hw_fence",
         "//vendor/xiaomi/sm8350-modules/mm-drivers/msm_ext_display:lahaina_perf_msm_ext_display",
         "//vendor/xiaomi/sm8350-modules/mm-drivers/sync_fence:lahaina_perf_sync_fence",
         "//vendor/xiaomi/sm8350-modules/nfc-driver:nxp_nci",
@@ -57,7 +54,6 @@ kernel_module_group(
         "//vendor/xiaomi/sm8350-modules/wlan/platform:lahaina_perf_icnss2",
         "//vendor/xiaomi/sm8350-modules/wlan/platform:lahaina_perf_wlan_firmware_service",
         "//vendor/xiaomi/sm8350-modules/wlan/qcacld-3.0:lahaina_perf_qca_cld_qca6750",
-        "//vendor/xiaomi/sm8350-modules/wlan/qcacld-3.0:lahaina_perf_qca_cld_wlan",
     ],
 )
 
