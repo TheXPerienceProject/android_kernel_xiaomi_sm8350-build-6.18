@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: GPL-2.0
+
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
+load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
+load(
+    "//build/kernel/kleaf:kernel.bzl",
+    "kernel_abi",
+    "kernel_module_group",
+    "kernel_modules_install",
+)
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+kernel_module_group(
+    name = "external_modules",
+    srcs = [
+        "//vendor/xiaomi/sm8350-modules/lisa:lisa_modules",
+        "//vendor/xiaomi/sm8350-modules/nfc-driver:nxp_nci",
+        # NOTE: The Qualcomm subtrees below still contain CLO 6.18 references
+        # (//soc-repo, //build/qcom_build_extensions, //msm-kernel,
+        # //vendor/qcom/opensource/*) and will be wired up once their
+        # BUILD.bazel/.bzl files are ported to AOSP Kleaf:
+        #   - audio-kernel
+        #   - camera-kernel
+        #   - dataipa
+        #   - datarmnet / datarmnet-ext/*
+        #   - display-drivers
+        #   - graphics-kernel
+        #   - mm-drivers/*
+        #   - securemsm-kernel
+        #   - wlan/{platform,qcacld-3.0}
+    ],
+)
+
+kernel_modules_install(
+    name = "modules_install",
+    kernel_build = "//vendor/xiaomi/sm8350-kernel:sm8350",
+    kernel_modules = [
+        ":external_modules",
+    ],
+)
+
+hermetic_genrule(
+    name = "sm8350_merged_kernel_uapi_headers",
+    srcs = [
+        "//vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers",
+    ],
+    outs = [
+        "kernel-uapi-headers.tar.gz",
+    ],
+    cmd = """
+        cp $(location //vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers) $(@D)/kernel-uapi-headers.tar.gz
+    """,
+)
+
+pkg_files(
+    name = "sm8350_uapi_headers_dist_files",
+    srcs = [
+        ":sm8350_merged_kernel_uapi_headers",
+    ],
+)
+
+pkg_install(
+    name = "sm8350_uapi_headers_dist",
+    srcs = [":sm8350_uapi_headers_dist_files"],
+    destdir = "out/xiaomi_sm8350/dist",
+)
+
+pkg_files(
+    name = "sm8350_dist_files",
+    srcs = [
+        "//vendor/xiaomi/sm8350-kernel:sm8350",
+        ":modules_install",
+        ":sm8350_uapi_headers_dist_files",
+    ],
+    strip_prefix = strip_prefix.files_only(),
+)
+
+pkg_install(
+    name = "sm8350_dist",
+    srcs = [":sm8350_dist_files"],
+    destdir = "out/xiaomi_sm8350/dist",
+)
+
+kernel_abi(
+    name = "sm8350_abi",
+    kernel_build = "//vendor/xiaomi/sm8350-kernel:sm8350",
+    kernel_modules = [
+        ":external_modules",
+    ],
+    module_grouping = False,
+)
