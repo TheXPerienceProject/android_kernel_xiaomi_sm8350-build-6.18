@@ -32,6 +32,7 @@ kernel_module_group(
         "//vendor/xiaomi/sm8350-modules/datarmnet-ext/wlan:lahaina_perf_wlan",
         "//vendor/xiaomi/sm8350-modules/datarmnet:lahaina_perf_rmnet_core",
         "//vendor/xiaomi/sm8350-modules/datarmnet:lahaina_perf_rmnet_ctl",
+        "//vendor/xiaomi/sm8350-modules/display-drivers:lahaina_perf_msm_drm",
         "//vendor/xiaomi/sm8350-modules/graphics-kernel:lahaina_perf_msm_kgsl",
         "//vendor/xiaomi/sm8350-modules/lisa:lisa_modules",
         "//vendor/xiaomi/sm8350-modules/mm-drivers/hfi_core:lahaina_perf_msm_hfi_core",
