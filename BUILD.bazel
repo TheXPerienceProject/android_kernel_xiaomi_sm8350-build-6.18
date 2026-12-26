@@ -93,6 +93,7 @@ hermetic_genrule(
         mkdir -p merged_uapi
         tar -xzf $(location //vendor/xiaomi/sm8350-kernel:sm8350_uapi_headers) -C merged_uapi
         tar -xzf $(location :sm8350_ddk_uapi_headers) -C merged_uapi
+        rm -rf merged_uapi/usr/include/asm
         tar -czf $(location kernel-uapi-headers.tar.gz) -C merged_uapi .
         rm -rf merged_uapi
     """,
