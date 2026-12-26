@@ -107,7 +107,6 @@ pkg_files(
         "//vendor/xiaomi/sm8350-kernel:sm8350",
         ":dtb_img",
         "//vendor/xiaomi/sm8350-devicetrees:lisa_overlay_dtbo",
-        "//vendor/xiaomi/sm8350-devicetrees:redwood_overlay_dtbo",
         ":modules_install",
         ":sm8350_uapi_headers_dist_files",
     ],
